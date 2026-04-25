@@ -1,0 +1,15 @@
+{
+    "name": "mic-fund-manager",
+    "version": "1.0.0",
+    "description": "Root package for MIC Fund Manager",
+    "scripts": {
+        "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+        "backend": "npm run dev --prefix backend",
+        "frontend": "npm run dev --prefix frontend",
+        "dev": "npx concurrently \"npm run backend\" \"npm run frontend\"",
+        "kill:8001": "npx kill-port 8001"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}

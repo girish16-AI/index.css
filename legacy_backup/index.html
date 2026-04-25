@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MIC Fund Manager — DVR & DR HS MIC College of Technology</title>
+
+<!-- External libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Stylesheet -->
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-blue">
+
+<!-- Login Section -->
+<div id="loginSection" class="login-container">
+  <div class="login-card">
+    <h1 class="login-title">Welcome to MIC Fund Manager</h1>
+    <p class="login-subtitle">Sign in to access the fund management system</p>
+    
+    <div class="user-type-selector">
+      <div class="user-type selected" data-type="student">Student</div>
+      <div class="user-type" data-type="lecturer">Lecturer</div>
+    </div>
+    
+    <!-- Student Login Form -->
+    <form id="studentLoginForm" class="login-form">
+      <div class="form-group">
+        <label class="form-label" for="studentRoll">Roll Number</label>
+        <input type="text" id="studentRoll" class="form-input" placeholder="Enter your roll number" required>
+        <div id="studentRollError" class="error-message">Please enter a valid roll number</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="studentPassword">Password</label>
+        <input type="password" id="studentPassword" class="form-input" placeholder="Enter your password" required>
+        <div id="studentPasswordError" class="error-message">Please enter your password</div>
+      </div>
+      
+      <button type="submit" class="btn">Sign In</button>
+      
+      <div class="form-toggle">
+        <p>Don't have an account? <a class="toggle-link" id="studentRegisterToggle">Register</a></p>
+      </div>
+    </form>
+    
+    <!-- Student Registration Form -->
+    <form id="studentRegisterForm" class="login-form hidden">
+      <div class="form-group">
+        <label class="form-label" for="studentRegName">Full Name</label>
+        <input type="text" id="studentRegName" class="form-input" placeholder="Enter your full name" required>
+        <div id="studentNameError" class="error-message">Please enter your full name</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="studentRegRoll">Roll Number</label>
+        <input type="text" id="studentRegRoll" class="form-input" placeholder="Enter your roll number" required>
+        <div id="studentRegRollError" class="error-message">Please enter a valid roll number</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="studentRegDept">Department</label>
+        <select id="studentRegDept" class="form-input" required>
+          <option value="">Select Department</option>
+          <option value="MCA">MCA</option>
+          <option value="IT">IT</option>
+          <option value="CSE">CSE</option>
+          <option value="AI&ML">AI&ML</option>
+          <option value="AIDS">AIDS</option>
+          <option value="CSM">CSM</option>
+          <option value="MECHANICAL">MECHANICAL</option>
+          <option value="EEE">EEE</option>
+          <option value="ECE">ECE</option>
+          <option value="MBA">MBA</option>
+          <option value="MTech">MTech</option>
+        </select>
+        <div id="studentDeptError" class="error-message">Please select your department</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="studentRegPassword">Password</label>
+        <input type="password" id="studentRegPassword" class="form-input" placeholder="Create a password" required>
+        <div id="studentRegPasswordError" class="error-message">Password must be at least 6 characters</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="studentRegConfirmPassword">Confirm Password</label>
+        <input type="password" id="studentRegConfirmPassword" class="form-input" placeholder="Confirm your password" required>
+        <div id="studentConfirmPasswordError" class="error-message">Passwords do not match</div>
+      </div>
+      
+      <button type="submit" class="btn">Register</button>
+      
+      <div class="form-toggle">
+        <p>Already have an account? <a class="toggle-link" id="studentLoginToggle">Sign In</a></p>
+      </div>
+    </form>
+    
+    <!-- Lecturer Login Form -->
+    <form id="lecturerLoginForm" class="login-form hidden">
+      <div class="form-group">
+        <label class="form-label" for="lecturerUsername">Username</label>
+        <input type="text" id="lecturerUsername" class="form-input" placeholder="Enter your username" required>
+        <div id="lecturerUsernameError" class="error-message">Please enter your username</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="lecturerPassword">Password</label>
+        <input type="password" id="lecturerPassword" class="form-input" placeholder="Enter your password" required>
+        <div id="lecturerPasswordError" class="error-message">Please enter your password</div>
+      </div>
+      
+      <button type="submit" class="btn">Sign In</button>
+      
+      <div class="form-toggle">
+        <p>Don't have an account? <a class="toggle-link" id="lecturerRegisterToggle">Register</a></p>
+      </div>
+    </form>
+    
+    <!-- Lecturer Registration Form -->
+    <form id="lecturerRegisterForm" class="login-form hidden">
+      <div class="form-group">
+        <label class="form-label" for="lecturerRegName">Full Name</label>
+        <input type="text" id="lecturerRegName" class="form-input" placeholder="Enter your full name" required>
+        <div id="lecturerNameError" class="error-message">Please enter your full name</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="lecturerRegUsername">Username</label>
+        <input type="text" id="lecturerRegUsername" class="form-input" placeholder="Create a username" required>
+        <div id="lecturerRegUsernameError" class="error-message">Please enter a username</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="lecturerRegDept">Department</label>
+        <select id="lecturerRegDept" class="form-input" required>
+          <option value="">Select Department</option>
+          <option value="MCA">MCA</option>
+          <option value="IT">IT</option>
+          <option value="CSE">CSE</option>
+          <option value="AI&ML">AI&ML</option>
+          <option value="AIDS">AIDS</option>
+          <option value="CSM">CSM</option>
+          <option value="MECHANICAL">MECHANICAL</option>
+          <option value="EEE">EEE</option>
+          <option value="ECE">ECE</option>
+          <option value="MBA">MBA</option>
+          <option value="MTech">MTech</option>
+        </select>
+        <div id="lecturerDeptError" class="error-message">Please select your department</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="lecturerRegPassword">Password</label>
+        <input type="password" id="lecturerRegPassword" class="form-input" placeholder="Create a password" required>
+        <div id="lecturerRegPasswordError" class="error-message">Password must be at least 6 characters</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="lecturerRegConfirmPassword">Confirm Password</label>
+        <input type="password" id="lecturerRegConfirmPassword" class="form-input" placeholder="Confirm your password" required>
+        <div id="lecturerConfirmPasswordError" class="error-message">Passwords do not match</div>
+      </div>
+      
+      <button type="submit" class="btn">Register</button>
+      
+      <div class="form-toggle">
+        <p>Already have an account? <a class="toggle-link" id="lecturerLoginToggle">Sign In</a></p>
+      </div>
+    </form>
+    
+    <!-- Color Theme Selector -->
+    <div class="color-theme-selector">
+      <div class="theme-button" id="themeButton">
+        <span>Color Theme</span>
+        <span>▼</span>
+      </div>
+      <div class="theme-dropdown" id="themeDropdown">
+        <div class="theme-option" data-theme="blue">
+          <div class="theme-color" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);"></div>
+          <span>Blue Ocean</span>
+        </div>
+        <div class="theme-option" data-theme="green">
+          <div class="theme-color" style="background: linear-gradient(135deg, #10b981, #84cc16);"></div>
+          <span>Green Forest</span>
+        </div>
+        <div class="theme-option" data-theme="purple">
+          <div class="theme-color" style="background: linear-gradient(135deg, #8b5cf6, #d946ef);"></div>
+          <span>Purple Dream</span>
+        </div>
+        <div class="theme-option" data-theme="orange">
+          <div class="theme-color" style="background: linear-gradient(135deg, #f59e0b, #ea580c);"></div>
+          <span>Orange Sunset</span>
+        </div>
+        <div class="theme-option" data-theme="pink">
+          <div class="theme-color" style="background: linear-gradient(135deg, #ec4899, #db2777);"></div>
+          <span>Pink Blossom</span>
+        </div>
+        <div class="theme-option" data-theme="cyan">
+          <div class="theme-color" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);"></div>
+          <span>Cyan Sky</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Application (hidden initially) -->
+<div id="mainApp" class="main-app">
+  <header>
+    <div class="brand">
+      <div class="logo"><div style="width:100%;height:100%;background:var(--gradient-primary);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold">MIC</div></div>
+      <div>
+        <div class="title">MIC Fund Manager</div>
+        <div class="marquee"><div class="text">DVR AND DR HS MIC COLLEGE OF TECHNOLOGY — Kanchikacherla • NTR District • Andhra Pradesh</div></div>
+      </div>
+    </div>
+
+    <nav id="mainNav">
+      <a href="#home" data-section="home" class="nav-link active">Home</a>
+      <a href="#dashboard" data-section="dashboard" class="nav-link">Dashboard</a>
+      <a href="#transactions" data-section="transactions" class="nav-link">Transactions</a>
+      <a href="#add" data-section="add" class="nav-link">Add Funds</a>
+      <a href="#reports" data-section="reports" class="nav-link">Reports</a>
+      <a href="#students" data-section="students" class="nav-link admin-only">Students</a>
+      <a href="#about" data-section="about" class="nav-link">About</a>
+      <a href="#contact" data-section="contact" class="nav-link">Contact</a>
+      
+      <!-- User Info -->
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <span id="userName">User</span>
+      </div>
+      
+      <!-- Color Theme Selector -->
+      <div class="color-theme-selector">
+        <div class="theme-button" id="mainThemeButton">
+          <span>Color Theme</span>
+          <span>▼</span>
+        </div>
+        <div class="theme-dropdown" id="mainThemeDropdown">
+          <div class="theme-option" data-theme="blue">
+            <div class="theme-color" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);"></div>
+            <span>Blue Ocean</span>
+          </div>
+          <div class="theme-option" data-theme="green">
+            <div class="theme-color" style="background: linear-gradient(135deg, #10b981, #84cc16);"></div>
+            <span>Green Forest</span>
+          </div>
+          <div class="theme-option" data-theme="purple">
+            <div class="theme-color" style="background: linear-gradient(135deg, #8b5cf6, #d946ef);"></div>
+            <span>Purple Dream</span>
+          </div>
+          <div class="theme-option" data-theme="orange">
+            <div class="theme-color" style="background: linear-gradient(135deg, #f59e0b, #ea580c);"></div>
+            <span>Orange Sunset</span>
+          </div>
+          <div class="theme-option" data-theme="pink">
+            <div class="theme-color" style="background: linear-gradient(135deg, #ec4899, #db2777);"></div>
+            <span>Pink Blossom</span>
+          </div>
+          <div class="theme-option" data-theme="cyan">
+            <div class="theme-color" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);"></div>
+            <span>Cyan Sky</span>
+          </div>
+        </div>
+      </div>
+      
+      <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+    </nav>
+    
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" data-section="home" class="mobile-nav-link active">Home</a>
+    <a href="#dashboard" data-section="dashboard" class="mobile-nav-link">Dashboard</a>
+    <a href="#transactions" data-section="transactions" class="mobile-nav-link">Transactions</a>
+    <a href="#add" data-section="add" class="mobile-nav-link">Add Funds</a>
+    <a href="#reports" data-section="reports" class="mobile-nav-link">Reports</a>
+    <a href="#students" data-section="students" class="mobile-nav-link admin-only">Students</a>
+    <a href="#about" data-section="about" class="mobile-nav-link">About</a>
+    <a href="#contact" data-section="contact" class="mobile-nav-link">Contact</a>
+    <div class="user-info" style="margin-top: 10px;">
+      <div class="user-avatar" id="mobileUserAvatar">U</div>
+      <span id="mobileUserName">User</span>
+    </div>
+    <div class="color-theme-selector" style="margin-top: 10px;">
+      <div class="theme-button" id="mobileThemeButton">
+        <span>Color Theme</span>
+        <span>▼</span>
+      </div>
+      <div class="theme-dropdown" id="mobileThemeDropdown">
+        <div class="theme-option" data-theme="blue">
+          <div class="theme-color" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);"></div>
+          <span>Blue Ocean</span>
+        </div>
+        <div class="theme-option" data-theme="green">
+          <div class="theme-color" style="background: linear-gradient(135deg, #10b981, #84cc16);"></div>
+          <span>Green Forest</span>
+        </div>
+        <div class="theme-option" data-theme="purple">
+          <div class="theme-color" style="background: linear-gradient(135deg, #8b5cf6, #d946ef);"></div>
+          <span>Purple Dream</span>
+        </div>
+        <div class="theme-option" data-theme="orange">
+          <div class="theme-color" style="background: linear-gradient(135deg, #f59e0b, #ea580c);"></div>
+          <span>Orange Sunset</span>
+        </div>
+        <div class="theme-option" data-theme="pink">
+          <div class="theme-color" style="background: linear-gradient(135deg, #ec4899, #db2777);"></div>
+          <span>Pink Blossom</span>
+        </div>
+        <div class="theme-option" data-theme="cyan">
+          <div class="theme-color" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);"></div>
+          <span>Cyan Sky</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="mobileLogoutBtn" style="margin-top: 10px;">Logout</button>
+  </div>
+
+  <div class="container">
+    <main id="main-content">
+      <!-- Only one section will be visible at a time -->
+      
+      <!-- HOME -->
+      <section id="home" class="card content-section active">
+        <div class="row">
+          <div class="col-8">
+            <h1>Welcome — MIC Fund Manager</h1>
+            <p class="muted">A modern web project to manage college fund collections per department and event. Works offline using localStorage. Includes search, reporting, PDF/Excel export, and animated dashboard charts.</p>
+            
+            <!-- Enhanced Statistics Cards -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value" id="totalFunds">₹ 0</div>
+                <div class="stat-label">Total Funds Collected</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="totalTransactions">0</div>
+                <div class="stat-label">Total Transactions</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="upiTransactions">₹ 0</div>
+                <div class="stat-label">UPI Payments</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="cashTransactions">₹ 0</div>
+                <div class="stat-label">Cash Payments</div>
+              </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+              <div class="quick-action-btn" onclick="showSection('add')">
+                <div class="quick-action-icon">➕</div>
+                <div class="quick-action-text">Add Funds</div>
+              </div>
+              <div class="quick-action-btn" onclick="showSection('transactions')">
+                <div class="quick-action-icon">📋</div>
+                <div class="quick-action-text">View Transactions</div>
+              </div>
+              <div class="quick-action-btn" onclick="showSection('reports')">
+                <div class="quick-action-icon">📊</div>
+                <div class="quick-action-text">Generate Reports</div>
+              </div>
+              <div class="quick-action-btn" onclick="exportAllData()">
+                <div class="quick-action-icon">📤</div>
+                <div class="quick-action-text">Export Data</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-4">
+            <div class="card" style="padding:12px">
+              <h3 style="margin:0">Recent Activity</h3>
+              <div id="recentActivity" style="margin-top:10px; max-height: 300px; overflow-y: auto;">
+                <!-- Recent transactions will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="card content-section">
+        <h2>Dashboard</h2>
+        <p class="muted">Visual overview of funds collected by department and payment method.</p>
+        <div class="row" style="margin-top:12px">
+          <div class="col-8">
+            <canvas id="deptChart" style="width:100%;height:320px"></canvas>
+          </div>
+          <div class="col-4">
+            <div class="card">
+              <h3 style="margin:0">Payment Method Split</h3>
+              <canvas id="payChart" style="height:200px;margin-top:10px"></canvas>
+            </div>
+            <div class="card" style="margin-top: 16px;">
+              <h3 style="margin:0">Top Events</h3>
+              <canvas id="eventChart" style="height:200px;margin-top:10px"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section id="transactions" class="card content-section">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+          <h2 style="margin:0">Transactions</h2>
+          <div class="right" style="margin-left:auto;display:flex;gap:12px;flex-wrap:wrap">
+            <div>
+              <label class="small">Dept</label>
+              <select id="filterDept">
+                <option value="all">All</option>
+                <option value="MCA">MCA</option>
+                <option value="IT">IT</option>
+                <option value="CSE">CSE</option>
+                <option value="AI&ML">AI&ML</option>
+                <option value="AIDS">AIDS</option>
+                <option value="CSM">CSM</option>
+                <option value="MECHANICAL">MECHANICAL</option>
+                <option value="EEE">EEE</option>
+                <option value="ECE">ECE</option>
+                <option value="MBA">MBA</option>
+                <option value="MTech">MTech</option>
+              </select>
+            </div>
+            <div>
+              <label class="small">Payment</label>
+              <select id="filterPay"><option value="all">All</option><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
+            </div>
+            <div>
+              <label class="small">Search</label>
+              <input type="text" id="txSearch" placeholder="Name or Roll..." style="width:220px">
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" id="exportCsvBtn">Export CSV</button>
+              <button class="btn btn-ghost admin-only" id="clearAllBtn">Clear All</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:6px">
+          <div class="flex" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div>
+              <div class="muted-sm">Total Collected</div>
+              <div style="font-weight:800;font-size:20px" id="txTotal">₹ 0</div>
+            </div>
+            <div>
+              <div class="muted-sm">UPI</div>
+              <div style="font-weight:700;color:var(--deep)" id="phoneTotal">₹ 0</div>
+            </div>
+            <div>
+              <div class="muted-sm">Cash</div>
+              <div style="font-weight:700;color:var(--deep)" id="cashTotal">₹ 0</div>
+            </div>
+            <div>
+              <div class="muted-sm">Transactions</div>
+              <div style="font-weight:700;color:var(--deep)" id="txCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; overflow:auto;">
+          <table id="transactionsTable">
+            <thead>
+              <tr>
+                <th>Date</th><th>Roll</th><th>Name</th><th>Dept</th><th>Branch/Year</th><th>Event</th><th>Amt</th><th>Pay</th>
+                <th class="admin-only">Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADD FUNDS -->
+      <section id="add" class="card content-section">
+        <h2>Add Fund / Expense</h2>
+        <form id="addFundForm" method="POST" action="/api/add-fund" onsubmit="return validateForm()">
+          <div class="row" style="margin-top:8px">
+            <div class="col-6">
+              <div class="form-control">
+                <label class="small">Department</label>
+                <select id="deptSelect" name="department" required>
+                  <option value="">-- Select --</option>
+                  <option value="MCA">MCA</option>
+                  <option value="IT">IT</option>
+                  <option value="CSE">CSE</option>
+                  <option value="AI&ML">AI&ML</option>
+                  <option value="AIDS">AIDS</option>
+                  <option value="CSM">CSM</option>
+                  <option value="MECHANICAL">MECHANICAL</option>
+                  <option value="EEE">EEE</option>
+                  <option value="ECE">ECE</option>
+                  <option value="OTHER">OTHER</option>
+                </select>
+              </div>
+
+              <div id="customDeptWrap" class="custom-dept-wrap">
+                <label class="small">Custom Department Name</label>
+                <input type="text" id="customDeptInput" name="custom_department" placeholder="Enter department name">
+              </div>
+
+              <div id="branchWrap" style="display:none">
+                <label class="small">Branch</label>
+                <select id="branchSelect" name="branch">
+                  <option value="">-- Select Branch --</option>
+                  <option value="CSE">CSE</option>
+                  <option value="IT">IT</option>
+                  <option value="AI/ML">AI/ML</option>
+                  <option value="AIDS">AIDS</option>
+                  <option value="CSM">CSM</option>
+                  <option value="EEE">EEE</option>
+                  <option value="ECE">ECE</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Mech">Mech</option>
+                  <option value="other">Other...</option>
+                </select>
+              </div>
+
+              <div id="customBranchWrap" class="custom-branch-wrap">
+                <label class="small">Custom Branch Name</label>
+                <input type="text" id="customBranchInput" name="custom_branch" placeholder="Enter branch name">
+              </div>
+
+              <div class="form-control">
+                <label class="small">Search Roll or Name</label>
+                <div class="input-with-icon">
+                  <div class="input-icon">🔍</div>
+                  <input type="text" id="studentSearch" placeholder="Type roll number or name" />
+                </div>
+              </div>
+
+              <div id="studentSuggestions" style="margin-top:6px"></div>
+
+              <div class="form-control">
+                <label class="small">Student Name</label>
+                <input type="text" id="studentNameInput" name="student_name" placeholder="Student name will autofill" 
+                       pattern="[A-Za-z\s]+" title="Only alphabetic characters are allowed" required
+                       oninput="validateName(this)">
+                <div id="nameError" class="error-message">Only alphabetic characters are allowed</div>
+              </div>
+
+              <div class="form-control">
+                <label class="small">Roll Number</label>
+                <input type="text" id="studentRollInput" name="roll_number" placeholder="Roll number"
+                       pattern="[A-Za-z0-9]+" title="Only alphanumeric characters are allowed" required
+                       oninput="validateRollNumber(this)">
+                <div id="rollError" class="error-message">Only alphanumeric characters are allowed</div>
+              </div>
+
+              <div class="form-control">
+                <label class="small">Year</label>
+                <select id="yearSelect" name="year" required>
+                  <option value="">-- Select Year --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="form-control">
+                <label class="small">Event</label>
+                <select id="eventSelect" name="event" required>
+                  <option value="">-- Select Event --</option>
+                  <option>Annual Fest</option>
+                  <option>Farewell</option>
+                  <option>MIC Aggam</option>
+                  <option>Ethnic Day</option>
+                  <option>Freshers</option>
+                  <option>Sports Day</option>
+                  <option value="custom">Custom Event...</option>
+                </select>
+              </div>
+
+              <div id="customEventWrap" style="display:none;margin-top:8px">
+                <label class="small">Custom Event</label>
+                <input type="text" id="customEventInput" name="custom_event" placeholder="Enter custom event name">
+              </div>
+
+              <div style="margin-top:12px" class="flex">
+                <div style="flex:1">
+                  <label class="small">Amount (₹)</label>
+                  <input type="number" id="amountInput" name="amount" placeholder="e.g. 200" min="1" required />
+                </div>
+              </div>
+
+              <div class="form-control">
+                <label class="small">Payment Method</label>
+                <div class="payment-options">
+                  <div class="payment-option upi selected" data-value="UPI">UPI</div>
+                  <div class="payment-option cash" data-value="Cash">Cash</div>
+                </div>
+                <input type="hidden" id="paymentMethod" name="payment_method" value="UPI" required>
+              </div>
+
+              <div class="form-control">
+                <label class="small">Notes (optional)</label>
+                <textarea id="notesInput" name="notes" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6"></textarea>
+              </div>
+
+              <div style="margin-top:12px; display:flex; gap:8px; flex-wrap: wrap;">
+                <button type="submit" class="btn" id="saveBtn">Save Record</button>
+                <button type="button" class="btn btn-ghost" id="randEventBtn">Pick Random Event</button>
+                <button type="button" class="btn btn-ghost" id="clearFormBtn">Clear Form</button>
+              </div>
+
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- STUDENTS MANAGEMENT -->
+      <section id="students" class="card content-section admin-only">
+        <h2>Student Management</h2>
+        <p class="muted">Upload Excel file with student data or manage existing students.</p>
+        
+        <div class="excel-upload-section" id="uploadSection">
+          <div class="upload-icon">📊</div>
+          <h3>Upload Student Excel File</h3>
+          <p class="upload-info">Upload an Excel file with columns: Roll Number, Name, Department, Year</p>
+          <input type="file" id="excelFile" class="file-input" accept=".xlsx, .xls">
+          <button class="upload-btn" onclick="document.getElementById('excelFile').click()">
+            <span>Choose Excel File</span>
+          </button>
+          <div id="uploadStatus" class="upload-info"></div>
+        </div>
+
+        <div class="flex" style="justify-content: space-between; align-items: center; margin-top: 20px;">
+          <h3 style="margin:0">Student Database</h3>
+          <div class="flex">
+            <span class="muted-sm">Total Students:</span>
+            <span class="student-count" id="studentCount">0</span>
+            <button class="btn btn-ghost" id="clearStudentsBtn" style="margin-left:12px">Clear All</button>
+          </div>
+        </div>
+
+        <div class="student-table-container">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>Roll Number</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="reports" class="card content-section">
+        <h2>Reports</h2>
+        <div class="row">
+          <div class="col-6">
+            <label class="small">Report Dept</label>
+            <select id="reportDept">
+              <option value="all">All Departments</option>
+              <option value="MCA">MCA</option>
+              <option value="IT">IT</option>
+              <option value="CSE">CSE</option>
+              <option value="AI&ML">AI&ML</option>
+              <option value="AIDS">AIDS</option>
+              <option value="CSM">CSM</option>
+              <option value="MECHANICAL">MECHANICAL</option>
+              <option value="EEE">EEE</option>
+              <option value="ECE">ECE</option>
+              <option value="MBA">MBA</option>
+              <option value="MTech">MTech</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="small">Date Range</label>
+            <div class="date-range-container">
+              <input type="date" id="reportDateFrom" style="flex: 1;">
+              <span class="date-range-separator">to</span>
+              <input type="date" id="reportDateTo" style="flex: 1;">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap: wrap;">
+          <button class="btn" id="genReportBtn">Generate</button>
+          <button class="btn" id="exportDeptExcelBtn">Export Dept Excel</button>
+          <button class="btn" id="exportDeptPdfBtn">Export Dept PDF</button>
+        </div>
+
+        <!-- Excel Upload for Reports -->
+        <div class="excel-upload-section" style="margin-top: 20px;">
+          <div class="upload-icon">📊</div>
+          <h3>Upload Excel Data for Reports</h3>
+          <p class="upload-info">Upload Excel file with any data to include in reports</p>
+          <input type="file" id="reportExcelFile" class="file-input" accept=".xlsx, .xls">
+          <button class="upload-btn" onclick="document.getElementById('reportExcelFile').click()">
+            <span>Choose Excel File</span>
+          </button>
+          <div id="reportUploadStatus" class="upload-info"></div>
+        </div>
+
+        <div id="reportOutput" style="margin-top:16px"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="card content-section">
+        <h2>About DVR & DR HS MIC College of Technology</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>DVR & DR HS MIC College of Technology is a premier institution committed to providing quality education in the fields of engineering, management, and computer applications. Established with a vision to nurture future leaders and innovators, the college offers state-of-the-art infrastructure and experienced faculty.</p>
+            
+            <div class="about-quote">
+              "Education is the most powerful weapon which you can use to change the world." - Nelson Mandela
+            </div>
+            
+            <p>Our college fosters an environment of academic excellence, research, and innovation. With a focus on holistic development, we encourage students to participate in various technical and cultural events throughout the year.</p>
+            
+            <h3 style="margin-top: 16px;">Key Features:</h3>
+            <div class="about-features">
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Industry-Ready Curriculum</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Experienced Faculty</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Modern Infrastructure</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Placement Assistance</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Research Opportunities</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Student Development Programs</span>
+              </div>
+            </div>
+            
+            <div class="about-quote">
+              "The function of education is to teach one to think intensively and to think critically. Intelligence plus character - that is the goal of true education." - Martin Luther King Jr.
+            </div>
+          </div>
+          
+          <div>
+            <h3>Campus Images</h3>
+            <div style="margin-top:12px">
+              <img src="mic2.jpg" alt="MIC College Campus" class="image-thumb">
+            </div>
+            
+            <div style="margin-top: 16px;">
+              <h3>Our Vision</h3>
+              <p>To be a center of excellence in technical education and research, producing globally competent professionals with strong ethical values.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="card content-section">
+        <h2>Contact</h2>
+        <p class="muted">For queries regarding funds or this application:</p>
+        <p><strong>Email:</strong> <a href="mailto:office@mictech.ac.in">office@mictech.ac.in</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+918678273535">+91 8678273535</a></p>
+        <p><strong>Address:</strong> DVR & DR HS MIC College of Technology, Kanchikacherla, Andhra Pradesh 521180</p>
+        
+      </section>
+    </main>
+  </div>
+</div>
+
+
+<script src="app.js"></script>
+<script src="index.js"></script>
+
+</script>
+
+</body>
+</html>
